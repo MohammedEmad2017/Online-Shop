@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wishlist — NovaShop</title>
+<meta name="description" content="Your saved items on NovaShop." />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/wishlist.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ───────── Sidebar ───────── -->
+  <aside class="sidebar">
+    <a href="index.html" class="brand" style="text-decoration:none">
+      <div class="logo" data-icon="bag"></div>
+      <span class="name">NovaShop</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-item" href="index.html"><span class="icon" data-icon="home"></span> Home</a>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="grid"></span> Categories</div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="tag"></span> Deals <span class="badge">Hot</span></div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="sparkles"></span> New Arrivals</div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="fire"></span> Best Sellers</div>
+
+      <div class="nav-section-title">Account</div>
+      <a class="nav-item" href="cart.html"><span class="icon" data-icon="box"></span> My Orders</a>
+      <a class="nav-item active" href="wishlist.html"><span class="icon" data-icon="heart"></span> Wishlist</a>
+      <a class="nav-item" href="coupons.html"><span class="icon" data-icon="ticket"></span> Coupons</a>
+      <a class="nav-item" href="login.html"><span class="icon" data-icon="user"></span> Sign in</a>
+    </nav>
+
+    <div class="sidebar-promo">
+      <small>Special Offer</small>
+      <h4>Summer Sale<br/>Up to 50% Off</h4>
+      <button class="promo-btn">Shop Now</button>
+    </div>
+    <div class="sidebar-foot">
+      <div class="mini"><span data-icon="bell"></span> Need Help? 24/7 Support</div>
+    </div>
+  </aside>
+
+  <!-- ───────── Main ───────── -->
+  <main class="main">
+
+    <header class="header">
+      <div class="search" role="search">
+        <span data-icon="search" style="color:var(--color-muted)"></span>
+        <input type="search" placeholder="Search for products, brands and more..." aria-label="Search products" disabled />
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="wishlist.html" aria-label="Wishlist">
+          <span class="wish-label">Wishlist</span> 
+          <span data-icon="heart"></span>
+          <span class="dot" id="wish-count">0</span>
+        </a>
+        <a class="icon-btn" href="cart.html" aria-label="Cart">
+          <span class="cart-label">Cart</span> 
+          <span data-icon="cart"></span>
+          <span class="dot" id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="wl-page-header">
+      <div class="wl-header-left">
+        <a href="index.html" class="page-back">← Continue Shopping</a>
+        <h1>My Wishlist <span class="wl-count-badge" id="wl-total">0 items</span></h1>
+        <p class="wl-sub">Items you've saved for later</p>
+      </div>
+      <div class="wl-header-actions">
+        <button class="wl-clear-btn" id="wl-clear-all">Clear All</button>
+        <button class="wl-addall-btn" id="wl-add-all">
+          <span data-icon="cart"></span> Add All to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Wishlist Grid -->
+    <div id="wl-grid" class="wl-grid"></div>
+
+    <!-- Empty State -->
+    <div id="wl-empty" class="wl-empty" style="display:none">
+      <div class="wl-empty-icon" data-icon="heart"></div>
+      <h2>Your wishlist is empty</h2>
+      <p>Save items you love by clicking the heart icon on any product.</p>
+      <a href="index.html" class="wl-shop-btn">Start Shopping</a>
+    </div>
+
+  </main>
+</div>
+
+<script type="module" src="js/wishlist-page.js"></script>
+</body>
+</html>

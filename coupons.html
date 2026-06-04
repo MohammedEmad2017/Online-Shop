@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coupons — NovaShop</title>
+<meta name="description" content="Your available coupons and promo codes on NovaShop." />
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/coupons.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ───────── Sidebar ───────── -->
+  <aside class="sidebar">
+    <a href="index.html" class="brand" style="text-decoration:none">
+      <div class="logo" data-icon="bag"></div>
+      <span class="name">NovaShop</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-item" href="index.html"><span class="icon" data-icon="home"></span> Home</a>
+      <div class="nav-section-title">Account</div>
+      <a class="nav-item" href="cart.html"><span class="icon" data-icon="box"></span> My Orders</a>
+      <a class="nav-item" href="wishlist.html"><span class="icon" data-icon="heart"></span> Wishlist</a>
+      <a class="nav-item active" href="coupons.html"><span class="icon" data-icon="ticket"></span> Coupons</a>
+      <a class="nav-item" href="login.html"><span class="icon" data-icon="user"></span> Sign in</a>
+    </nav>
+    <div class="sidebar-promo">
+      <small>Special Offer</small>
+      <h4>Summer Sale<br/>Up to 50% Off</h4>
+      <button class="promo-btn">Shop Now</button>
+    </div>
+    <div class="sidebar-foot">
+      <div class="mini"><span data-icon="bell"></span> Need Help? 24/7 Support</div>
+    </div>
+  </aside>
+
+  <!-- ───────── Main ───────── -->
+  <main class="main">
+
+    <header class="header">
+      <div class="search" role="search">
+        <span data-icon="search" style="color:var(--color-muted)"></span>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="wishlist.html" aria-label="Wishlist">
+          <span class="wish-label">Wishlist</span>
+          <span data-icon="heart"></span>
+          <span class="dot" id="wish-count">0</span>
+        </a>
+        <a class="icon-btn" href="cart.html" aria-label="Cart">
+          <span class="cart-label">Cart</span>
+          <span data-icon="cart"></span>
+          <span class="dot" id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <a href="index.html" class="page-back">← Continue Shopping</a>
+    <div class="cp-page-header">
+      <div>
+        <h1>My Coupons <span class="cp-count-badge" id="cp-total">0 available</span></h1>
+        <p class="cp-sub">Use these codes at checkout to save more</p>
+      </div>
+    </div>
+
+    <!-- Enter Code -->
+    <div class="cp-enter-box">
+      <span data-icon="ticket" class="cp-enter-icon"></span>
+      <input
+        type="text"
+        id="cp-input"
+        placeholder="Enter a promo code..."
+        aria-label="Enter coupon code"
+      />
+      <button id="cp-apply-btn">Apply</button>
+    </div>
+    <div class="cp-enter-msg" id="cp-msg"></div>
+
+    <!-- Tabs -->
+    <div class="cp-tabs" role="tablist">
+      <button class="cp-tab active" data-tab="available" role="tab">Available</button>
+      <button class="cp-tab" data-tab="used" role="tab">Used</button>
+      <button class="cp-tab" data-tab="expired" role="tab">Expired</button>
+    </div>
+
+    <!-- Coupons Grid -->
+    <div id="cp-grid" class="cp-grid"></div>
+
+    <!-- Empty State -->
+    <div id="cp-empty" class="cp-empty" style="display:none">
+      <div class="cp-empty-icon" data-icon="ticket"></div>
+      <h2>No coupons here</h2>
+      <p>Check back later or enter a promo code above.</p>
+      <a href="index.html" class="cp-shop-btn">Shop Now</a>
+    </div>
+
+  </main>
+</div>
+
+<script type="module" src="js/coupons.js"></script>
+</body>
+</html>

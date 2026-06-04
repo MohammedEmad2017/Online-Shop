@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Create account — NovaShop</title>
+<meta name="description" content="Create your NovaShop account." />
+<link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <a href="index.html" class="brand" style="text-decoration:none">
+      <div class="logo" data-icon="bag"></div>
+      <span class="name">NovaShop</span>
+    </a>
+    <h1>Create account</h1>
+    <p class="sub">Join NovaShop and get exclusive offers</p>
+
+    <form data-auth-form="register" id="auth-form" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="Jane Doe" required minlength="2" />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="At least 6 characters" required minlength="6" />
+      </div>
+      <div class="error-msg" id="err"></div>
+      <button type="submit" class="btn-primary">Create account</button>
+    </form>
+
+    <div class="auth-foot">
+      Already have an account? <a href="login.html">Sign in</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Icons } from "./js/ui.js";
+    import { bindAuthForm, Auth } from "./js/auth.js";
+    document.querySelectorAll("[data-icon]").forEach(el => {
+      const n = el.dataset.icon; if (Icons[n]) el.innerHTML = Icons[n];
+    });
+    if (Auth.currentUser()) location.href = "index.html";
+    bindAuthForm(document.getElementById("auth-form"), document.getElementById("err"));
+  </script>
+</body>
+</html>

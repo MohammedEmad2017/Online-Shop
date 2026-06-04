@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NovaShop — Find Your Style, Love Your Look</title>
+<meta name="description" content="NovaShop is a modern fashion e-commerce experience — trending hoodies, dresses, blazers and accessories with free shipping over $50." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ───────── Sidebar ───────── -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" data-icon="bag"></div>
+      <span class="name">NovaShop</span>
+    </div>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-item active" data-filter-category="All"><span class="icon" data-icon="home"></span> Home</div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="grid"></span> Categories</div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="tag"></span> Deals <span class="badge">Hot</span></div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="sparkles"></span> New Arrivals</div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="fire"></span> Best Sellers</div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="store"></span> Brands</div>
+      <div class="nav-item" data-filter-category="All"><span class="icon" data-icon="bookmark"></span> Collections</div>
+
+      <div class="nav-section-title">Account</div>
+      <a class="nav-item" href="cart.html"><span class="icon" data-icon="box"></span> My Orders</a>
+      <a class="nav-item" href="wishlist.html"><span class="icon" data-icon="heart"></span> Wishlist</a>
+      <a class="nav-item" href="coupons.html"><span class="icon" data-icon="ticket"></span> Coupons</a>
+      <a class="nav-item" href="addresses.html"><span class="icon" data-icon="pin"></span> Addresses</a>
+      <a class="nav-item" href="login.html"><span class="icon" data-icon="user"></span> Sign in</a>
+    </nav>
+
+    <div class="sidebar-promo">
+      <small>Special Offer</small>
+      <h4>Summer Sale<br/>Up to 50% Off</h4>
+      <button class="promo-btn">Shop Now</button>
+    </div>
+    <div class="sidebar-foot">
+      <div class="mini"><span data-icon="bell"></span> Need Help? 24/7 Support</div>
+      <div class="mini"><span data-icon="sun"></span> Light Mode <span data-icon="chevron" style="margin-left:auto"></span></div>
+    </div>
+  </aside>
+
+  <!-- ───────── Main ───────── -->
+  <main class="main">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="search" role="search">
+        <span data-icon="search" style="color:var(--color-muted)"></span>
+        <input id="search-input" type="search" placeholder="Search for products, brands and more..." aria-label="Search products" />
+        <button class="search-btn" aria-label="Search"><span data-icon="arrow"></span></button>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="wishlist.html" aria-label="Wishlist">
+          <span class="wish-label">Wishlist</span> 
+          <span data-icon="heart"></span>
+          <span class="dot" id="wish-count">0</span>
+        </a href="wishlist.html" >
+        <a class="icon-btn" href="cart.html" aria-label="Cart">
+          <span class="cart-label">Cart</span> 
+          <span data-icon="cart"></span>
+          <span class="dot" id="cart-count">0</span>
+        </a>
+        <div class="user">
+          <div class="avatar">AP</div>
+          <span class="name">Alina Putri</span>
+          <span data-icon="chevron" style="color:var(--color-muted)"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Featured collection">
+      <div class="hero-text">
+        <span class="pill">✨ New Collection</span>
+        <h1>Find Your Style,<br/>Love Your Look ✨</h1>
+        <p>Discover the latest trends in fashion, beauty, and lifestyle — curated weekly by our stylists.</p>
+        <a class="cta" href="#deals">Shop Now <span data-icon="arrow"></span></a>
+      </div>
+      <div class="hero-media">
+        <img src="assets/images/hero-model.jpg" alt="Model in lavender hoodie and pink sunglasses" />
+      </div>
+      <div class="hero-dots"><span class="on"></span><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Category chips -->
+    <section class="categories" aria-label="Shop by category">
+      <button class="cat" data-filter-category="Shirts"><span class="ico" data-icon="shirt"></span><span class="label">Shirts</span></button>
+      <button class="cat" data-filter-category="Dresses"><span class="ico" data-icon="beauty"></span><span class="label">Dresses</span></button>
+      <button class="cat" data-filter-category="Jackets"><span class="ico" data-icon="headphones"></span><span class="label">Jackets</span></button>
+      <button class="cat" data-filter-category="Blazers"><span class="ico" data-icon="sofa"></span><span class="label">Blazers</span></button>
+      <button class="cat" data-filter-category="Shoes"><span class="ico" data-icon="shoe"></span><span class="label">Shoes</span></button>
+      <button class="cat" data-filter-category="All"><span class="ico" data-icon="grid"></span><span class="label">All</span></button>
+    </section>
+
+    <!-- Promo strip -->
+    <section class="promo-row" aria-label="Current promotions">
+      <div class="promo-card flash">
+        <div class="copy">
+          <h4>Flash Sale</h4>
+          <p>Limited time deals — up to 70% off</p>
+          <div class="timer">02 : 45 : 18</div>
+        </div>
+        <img src="assets/images/promo-bag.jpg" alt="Pink handbag" />
+      </div>
+      <div class="promo-card ship">
+        <div class="copy">
+          <h4>Free Shipping</h4>
+          <p>On all orders over $50</p>
+          <a href="#deals">Shop now →</a>
+        </div>
+        <img src="assets/images/product-bag.jpg" alt="Olive shoulder bag" />
+      </div>
+      <div class="promo-card new">
+        <div class="copy">
+          <h4>New Arrivals</h4>
+          <p>Check out the latest trends</p>
+          <a href="#recos">Shop now →</a>
+        </div>
+        <img src="assets/images/product-sweater.jpg" alt="Lavender sweater" />
+      </div>
+    </section>
+
+    <!-- Best deals -->
+    <section class="products-section" id="deals">
+      <div class="section-head">
+        <h2>Best Deals for You</h2>
+        <a href="#" class="view-all">View All <span data-icon="chevron"></span></a>
+      </div>
+      <div id="deals-grid" class="product-grid"></div>
+    </section>
+
+    <!-- Recommended -->
+    <section class="products-section" id="recos">
+      <div class="section-head">
+        <h2>Recommended for You</h2>
+        <a href="#" class="view-all">View All <span data-icon="chevron"></span></a>
+      </div>
+      <div id="recos-grid" class="product-grid"></div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust-strip" aria-label="Why shop with us">
+      <div class="trust"><div class="ico" data-icon="shield"></div><div><div class="t">Secure Payment</div><div class="s">100% secure payment</div></div></div>
+      <div class="trust"><div class="ico" data-icon="refresh"></div><div><div class="t">Easy Returns</div><div class="s">30-day return policy</div></div></div>
+      <div class="trust"><div class="ico" data-icon="headphones"></div><div><div class="t">24/7 Support</div><div class="s">Dedicated support</div></div></div>
+      <div class="trust"><div class="ico" data-icon="star"></div><div><div class="t">Trusted by Thousands</div><div class="s">4.8 average rating</div></div></div>
+    </section>
+  </main>
+
+  <!-- ───────── Cart ───────── -->
+  <aside class="cart" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h3>My Cart (<span id="cart-title-count">0</span>)</h3>
+      <button class="icon-btn" style="width:32px;height:32px;background:transparent" aria-label="Close cart"><span data-icon="close"></span></button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="promo-input">
+      <input type="text" placeholder="Promo Code" aria-label="Promo code" />
+      <button>Apply</button>
+    </div>
+
+    <div class="cart-summary">
+      <div class="cart-row"><span>Subtotal</span><span id="sum-sub">$0.00</span></div>
+      <div class="cart-row"><span>Discount</span><span id="sum-disc" style="color:var(--color-danger)">-$0.00</span></div>
+      <div class="cart-row"><span>Shipping</span><span style="color:var(--color-success);font-weight:600">Free</span></div>
+      <div class="cart-row total"><span>Total</span><span id="sum-total">$0.00</span></div>
+      <button class="checkout-btn">
+        <span data-icon="bag"></span> Checkout (<span id="checkout-count">0</span>)
+      </button>
+      <div class="payments">
+        <span>We accept</span>
+        <span class="pay-chip">VISA</span>
+        <span class="pay-chip">MC</span>
+        <span class="pay-chip">PP</span>
+        <span class="pay-chip">APAY</span>
+        <span class="pay-chip">GPAY</span>
+      </div>
+    </div>
+
+    <div class="cart-section">
+      <h4>Recently Viewed</h4>
+      <div class="rv-row">
+        <img src="assets/images/product-shirt.jpg" alt="">
+        <img src="assets/images/product-sweater.jpg" alt="">
+        <img src="assets/images/product-bag.jpg" alt="">
+        <img src="assets/images/Gemini_Generated_Image_bfgyxsbfgyxsbfgy.png" alt="">
+      </div>
+    </div>
+
+    <div class="cart-cta">
+      <h4>Join NovaShop Club</h4>
+      <p>Get exclusive offers, early access and more!</p>
+      <button>Join Now</button>
+    </div>
+  </aside>
+
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+/* ── coupons.css ── matches NovaShop design tokens ── */
+
+/* ── Page Header ── */
+.cp-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.cp-page-header h1 {
+  margin: 6px 0 4px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text, #1a1a2e);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cp-sub {
+  color: var(--color-muted, #888);
+  font-size: .875rem;
+  margin: 0;
+}
+
+.cp-count-badge {
+  background: var(--color-primary, #7c3aed);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: .3px;
+}
+
+/* ── Enter Coupon Box ── */
+.cp-enter-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-surface, #fff);
+  border: 2px dashed #d8b4fe;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 8px;
+}
+
+.cp-enter-icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-primary, #7c3aed);
+  flex-shrink: 0;
+}
+.cp-enter-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--color-primary, #7c3aed);
+}
+
+.cp-enter-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: .95rem;
+  color: var(--color-text, #1a1a2e);
+  font-family: inherit;
+  letter-spacing: .5px;
+}
+.cp-enter-box input::placeholder {
+  color: var(--color-muted, #aaa);
+}
+
+.cp-enter-box button {
+  background: var(--color-primary, #7c3aed);
+  color: #fff;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 9px;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+  white-space: nowrap;
+}
+.cp-enter-box button:hover {
+  opacity: .85;
+  transform: translateY(-1px);
+}
+
+.cp-enter-msg {
+  min-height: 20px;
+  font-size: .82rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-left: 4px;
+}
+.cp-enter-msg.success { color: #22c55e; }
+.cp-enter-msg.error   { color: #ef4444; }
+
+/* ── Tabs ── */
+.cp-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 22px;
+  border-bottom: 2px solid #f0f0f5;
+  padding-bottom: 0;
+}
+
+.cp-tab {
+  background: transparent;
+  border: none;
+  padding: 9px 20px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--color-muted, #888);
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -2px;
+  transition: color .2s, border-color .2s;
+  border-radius: 4px 4px 0 0;
+}
+.cp-tab:hover {
+  color: var(--color-primary, #7c3aed);
+}
+.cp-tab.active {
+  color: var(--color-primary, #7c3aed);
+  border-bottom-color: var(--color-primary, #7c3aed);
+}
+
+/* ── Coupons Grid ── */
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+/* ── Coupon Card ── */
+.cp-card {
+  background: var(--color-surface, #fff);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  display: flex;
+  position: relative;
+  transition: transform .2s, box-shadow .2s;
+}
+.cp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.1);
+}
+.cp-card.used,
+.cp-card.expired {
+  opacity: .6;
+  filter: grayscale(.4);
+  pointer-events: none;
+}
+
+/* Left accent strip */
+.cp-card-strip {
+  width: 10px;
+  background: var(--color-primary, #7c3aed);
+  flex-shrink: 0;
+  position: relative;
+}
+.cp-card-strip::before,
+.cp-card-strip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  background: var(--color-bg, #f5f5f8);
+  border-radius: 50%;
+}
+.cp-card-strip::before { top: -9px; }
+.cp-card-strip::after  { bottom: -9px; }
+
+/* Different strip colours per type */
+.cp-card.type-percent .cp-card-strip  { background: #7c3aed; }
+.cp-card.type-flat    .cp-card-strip  { background: #f59e0b; }
+.cp-card.type-free    .cp-card-strip  { background: #22c55e; }
+.cp-card.type-flash   .cp-card-strip  { background: #ef4444; }
+
+/* Card body */
+.cp-card-body {
+  flex: 1;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cp-card-type-label {
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--color-primary, #7c3aed);
+}
+.cp-card.type-flat  .cp-card-type-label { color: #d97706; }
+.cp-card.type-free  .cp-card-type-label { color: #16a34a; }
+.cp-card.type-flash .cp-card-type-label { color: #dc2626; }
+
+.cp-card-discount {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--color-text, #1a1a2e);
+  line-height: 1.1;
+}
+
+.cp-card-desc {
+  font-size: .82rem;
+  color: var(--color-muted, #666);
+  margin: 0;
+}
+
+.cp-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cp-card-expiry {
+  font-size: .75rem;
+  color: var(--color-muted, #aaa);
+}
+.cp-card-expiry.soon { color: #ef4444; font-weight: 700; }
+
+/* Code pill + copy */
+.cp-card-code-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cp-card-code {
+  background: #f3f0ff;
+  color: var(--color-primary, #7c3aed);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-family: monospace;
+}
+.cp-card.type-flat  .cp-card-code { background: #fef9c3; color: #b45309; }
+.cp-card.type-free  .cp-card-code { background: #dcfce7; color: #15803d; }
+.cp-card.type-flash .cp-card-code { background: #fee2e2; color: #b91c1c; }
+
+.cp-copy-btn {
+  background: transparent;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--color-muted, #888);
+  cursor: pointer;
+  transition: all .2s;
+  pointer-events: all;
+}
+.cp-copy-btn:hover {
+  border-color: var(--color-primary, #7c3aed);
+  color: var(--color-primary, #7c3aed);
+}
+.cp-copy-btn.copied {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+/* Status badge */
+.cp-card-status {
+  font-size: .7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.cp-card-status.used    { background: #f0f0f0; color: #888; }
+.cp-card-status.expired { background: #fee2e2; color: #dc2626; }
+
+/* ── Empty State ── */
+.cp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.cp-empty-icon {
+  width: 72px;
+  height: 72px;
+  background: #f3f0ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.cp-empty-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke: var(--color-primary, #7c3aed);
+}
+
+.cp-empty h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text, #1a1a2e);
+  margin: 0;
+}
+.cp-empty p {
+  color: var(--color-muted, #888);
+  font-size: .9rem;
+  margin: 0;
+  max-width: 280px;
+}
+
+.cp-shop-btn {
+  background: var(--color-primary, #7c3aed);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: .9rem;
+  transition: opacity .2s, transform .15s;
+  display: inline-block;
+  margin-top: 6px;
+}
+.cp-shop-btn:hover {
+  opacity: .88;
+  transform: translateY(-2px);
+}
+
+.header-actions .icon-btn .wish-label, .icon-btn .cart-label{
+  transform: translateY(60%) translateX(-10%);
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 8.8px;
+  font-weight: 800;
+  pointer-events: none;
+}
+.icon-btn .cart-label{
+ font-size: 11px;
+ font-weight: 800;
+ transform: translateY(40%) translateX(-1%);
+}
+.icon-btn[aria-label="Wishlist"]:hover {
+  background: rgb(172, 22, 185);
+  color: #ff4d8d;
+  transition: background .2s, color .2s;
+}
+
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .cp-grid {
+    grid-template-columns: 1fr;
+  }
+  .cp-page-header h1 {
+    font-size: 1.4rem;
+  }
+}
